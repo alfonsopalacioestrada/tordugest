@@ -1,0 +1,24 @@
+<?php namespace Tordugest; if (!defined('ABSPATH')) exit; ?>
+<?php $ph = $this->photos($h['slug']); $one = function ($n) { return $n === 1 ? 'noche' : 'noches'; }; ?>
+<div class="wrap"><?php if ($sent): ?><p class="flash" role="status">Hemos recibido tu solicitud. Te responderemos para confirmarla; todavía no es una reserva firme.</p><?php endif ?><a class="back" href="<?= url() ?>">Ver las dos casas</a><h1><?= e($h['name']) ?></h1><p class="lead"><?= e($h['summary']) ?></p>
+<?php if ($ph): ?><div class="gallery n<?= count($ph) ?>"><?php foreach ($ph as $i => $f): ?><img src="<?= e($f) ?>" alt="<?= e($h['name']) ?>, foto <?= $i + 1 ?>"><?php endforeach ?></div><?php endif ?>
+<div class="split"><div><section><h2>La casa, para <?= (int)$h['capacity'] ?> personas</h2><ul class="feats"><?php foreach (array_filter(explode("\n", $h['details'])) as $x): ?><li><?= e($x) ?></li><?php endforeach ?></ul></section>
+<section id="fechas"><div class="calhead"><h2>Elige tus fechas</h2><?php $off = max(0, min(22, (int)in('mes', 3))); $keep = array_filter(['in' => $form['in'], 'out' => $form['out'], 'guests' => $form['guests']]); $to = function ($n) use ($keep) { return e('?' . http_build_query($keep + ['mes' => $n])) . '#fechas'; }; ?>
+<p><?php if ($off): ?><a href="<?= $to(max(0, $off - 2)) ?>">Anteriores</a><?php endif ?><?php if ($off < 22): ?><a href="<?= $to($off + 2) ?>">Siguientes</a><?php endif ?></p></div>
+<div class="months" data-in="<?= e($form['in']) ?>" data-out="<?= e($form['out']) ?>">
+<?php $first = new \DateTimeImmutable(substr(Dates::today(), 0, 7) . '-01'); for ($i = 0; $i < 2; $i++): $mo = $first->modify('+' . ($off + $i) . ' months'); $a = $mo->format('Y-m-d'); $z = $mo->modify('+1 month')->format('Y-m-d'); $t = $b->taken((int)$h['id'], $a, $z); ?>
+<table class="cal"><caption><?= MESES[(int)$mo->format('n') - 1] . ' ' . $mo->format('Y') ?></caption><thead><tr><?php foreach (['L','M','X','J','V','S','D'] as $x) echo "<th>$x</th>" ?></tr></thead><tbody><tr>
+<?php $col = (int)$mo->format('N') - 1; echo str_repeat('<td></td>', $col);
+foreach (Dates::nights($a, $z) as $d) { if ($col === 7) { echo '</tr><tr>'; $col = 0; } $col++; $n = (int)substr($d, 8);
+  if ($d < Dates::today()) { echo "<td class=\"past\">$n</td>"; continue; }
+  $busy = isset($t[$d]); echo '<td><button type="button" data-d="' . $d . '"' . ($busy ? ' class="busy"' : '') . ' aria-label="' . fecha($d) . ($busy ? ', noche ocupada' : ', libre') . '">' . $n . '</button></td>'; } ?></tr></tbody></table>
+<?php endfor ?></div><p class="key" id="pista" aria-live="polite">Toca el día de entrada y después el de salida. Las noches tachadas están ocupadas.</p></section></div>
+<section class="card book" id="reserva"><p class="from">Desde <strong><?= euros((int)min($h['price_low'], $h['price_high'])) ?></strong> la noche</p><?php if ($error): ?><p class="flash bad" role="alert"><?= e($error) ?></p><?php endif ?>
+<form method="get" action="#reserva" id="precio"><input type="hidden" name="mes" value="<?= $off ?>"><div class="row two"><label>Entrada<input type="date" name="in" min="<?= Dates::today() ?>" value="<?= e($form['in']) ?>" required></label><label>Salida<input type="date" name="out" min="<?= Dates::add(Dates::today(), 1) ?>" value="<?= e($form['out']) ?>" required></label></div>
+<label>Personas<select name="guests"><?php for ($i = 1; $i <= $h['capacity']; $i++): ?><option<?= $i === $form['guests'] ? ' selected' : '' ?>><?= $i ?></option><?php endfor ?></select></label><button class="<?= $quote ? 'second' : '' ?>"><?= $quote ? 'Recalcular' : 'Ver precio' ?></button></form>
+<?php if ($quote): ?><p class="total"><span><?= $quote['nights'] . ' ' . $one($quote['nights']) ?></span><strong><?= euros($quote['total']) ?></strong></p>
+<form method="post" action="#reserva"><?php foreach (['in', 'out', 'guests'] as $k): ?><input type="hidden" name="<?= $k ?>" value="<?= e($form[$k]) ?>"><?php endforeach ?>
+<label>Nombre y apellidos<input name="name" autocomplete="name" value="<?= e($form['name']) ?>" required></label><label>Correo<input type="email" name="email" autocomplete="email" value="<?= e($form['email']) ?>" required></label><label>Teléfono<input type="tel" name="phone" autocomplete="tel" value="<?= e($form['phone']) ?>" required></label>
+<label>¿Algo que debamos saber?<textarea name="notes" rows="2"><?= e($form['notes']) ?></textarea></label><label class="trap" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+<label class="check"><input type="checkbox" name="privacy" value="1" required><span>Acepto la <a href="https://laquintanadeltordu.es/politica-de-privacidad-politica-de-cookies-aviso-legal/" target="_blank" rel="noopener">política de privacidad</a></span></label>
+<button>Solicitar reserva</button><p class="hint">No se cobra nada ahora. Te confirmaremos la disponibilidad.</p></form><?php endif ?></section></div></div>

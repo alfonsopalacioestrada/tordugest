@@ -1,0 +1,9 @@
+<?php namespace Tordugest; if (!defined('ABSPATH')) exit; ?>
+<section class="hero"><img src="<?= e($assets . 'fotos/portada.jpg') ?>" alt="La Casona de Armanda al atardecer"><div class="hero-in"><h1>Despierta en la aldea de Oles</h1><p>Dos casas de piedra entre Villaviciosa y Gijón.</p></div></section>
+<form class="search" method="get" action="<?= url() ?>#casas"><label>Entrada<input type="date" name="in" min="<?= Dates::today() ?>" value="<?= e($search['in']) ?>" required></label><label>Salida<input type="date" name="out" min="<?= Dates::add(Dates::today(), 1) ?>" value="<?= e($search['out']) ?>" required></label><label>Personas<select name="guests"><?php for ($i = 1; $i <= 6; $i++): ?><option<?= $i === $search['guests'] ? ' selected' : '' ?>><?= $i ?></option><?php endfor ?></select></label><button>Buscar</button></form>
+<section id="casas" class="wrap"><h2 class="big"><?= $found ? 'Tus fechas en cada casa' : 'Elige tu casa' ?></h2><div class="stays-list">
+<?php foreach ($b->houses() as $h): $r = $found[$h['id']] ?? null; $ph = $this->photos($h['slug']); $q = is_array($r) ? '?' . http_build_query($search) : ''; ?>
+<a class="house" href="<?= url('casa/' . $h['slug'] . '/' . $q) ?>"><?php if ($ph): ?><img src="<?= e($ph[0]) ?>" alt="<?= e($h['name']) ?>" loading="lazy"><?php endif ?>
+<div><h3><?= e($h['name']) ?></h3><p><?= e($h['summary']) ?></p><p class="cap">Hasta <?= (int)$h['capacity'] ?> personas</p>
+<p class="price"><?php if (is_array($r)): ?><span><strong><?= euros($r['total']) ?></strong> por <?= $r['nights'] ?> <?= $r['nights'] === 1 ? 'noche' : 'noches' ?></span><b class="btn">Reservar</b><?php elseif ($r): ?><span class="no"><?= e($r) ?></span><b class="btn second">Ver calendario</b><?php else: ?><span>Desde <strong><?= euros((int)min($h['price_low'], $h['price_high'])) ?></strong> la noche</span><b class="btn">Ver fechas</b><?php endif ?></p></div></a>
+<?php endforeach ?></div></section>
