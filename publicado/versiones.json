@@ -10,12 +10,12 @@
     ]
   },
   "guia-del-tordu": {
-    "version": "2027.3",
+    "version": "2027.4",
     "wordpress": "5.2",
     "php": "7.3",
-    "sha256": "601a89b28c5b3a9af881b71aa1edfb8057049e6c7f40f4c22716decca6c177d4",
+    "sha256": "7389716c0a020dc6638b401614ad00e432fb5c58e206b27c8280e05851f3fa36",
     "cambios": [
-      "Avisa en WordPress cuando hay una versión nueva y se actualiza con un toque."
+      "La guía muestra el menú completo de la web, arriba y al final de la página. Si cambias el menú en WordPress, cambia también aquí."
     ]
   }
 }
