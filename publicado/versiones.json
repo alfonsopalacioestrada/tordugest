@@ -1,0 +1,21 @@
+{
+  "tordugest": {
+    "version": "1.2.0",
+    "wordpress": "5.2",
+    "php": "7.3",
+    "sha256": "133c109c3670081f24489f703be764230de06b5fb750b2a6b400fd2823bb5d4d",
+    "cambios": [
+      "Avisa en WordPress cuando hay una versión nueva y se actualiza con un toque.",
+      "Las reservas, los calendarios y los ajustes se conservan."
+    ]
+  },
+  "guia-del-tordu": {
+    "version": "2027.3",
+    "wordpress": "5.2",
+    "php": "7.3",
+    "sha256": "601a89b28c5b3a9af881b71aa1edfb8057049e6c7f40f4c22716decca6c177d4",
+    "cambios": [
+      "Avisa en WordPress cuando hay una versión nueva y se actualiza con un toque."
+    ]
+  }
+}

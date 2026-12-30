@@ -1,1 +1,28 @@
-# tordugest
+# Tordugest
+
+Plugins de WordPress de [La Quintana del Tordu](https://laquintanadeltordu.es):
+
+- `plugins/tordugest`: reservas directas en `/reservar/`, con panel y calendarios conectados a Airbnb y Booking.com.
+- `plugins/guia-del-tordu`: la guía de recomendaciones de `/guia-del-tordu/`.
+
+Este repositorio es público. Aquí solo va código: nunca reservas, datos de clientes, enlaces de calendario ni contraseñas. Todo eso vive en la base de datos de la web.
+
+## Cómo llega un cambio a la web
+
+La web lee `publicado/versiones.json` de la rama `main`. Si hay una versión mayor que la instalada, WordPress lo avisa en Plugins. No se instala nada hasta que el administrador pulsa «Actualizar».
+
+1. Cambiar el código en `plugins/`, en una rama.
+2. Subir el número de versión en la cabecera del plugin y en `const VERSION`.
+3. Añadir arriba de `cambios/<plugin>.md` la versión nueva y qué cambia, en frases para el propietario.
+4. Ejecutar `git fetch origin main && python3 herramientas/publicar.py`, que rehace `publicado/`.
+5. Probar el zip de `publicado/` en un WordPress 5.7 con PHP 7.3 (imagen de Docker `wordpress:5.7-php7.3-apache`).
+6. Abrir una pull request. **Fusionarla en `main` es publicar la versión.**
+
+El aviso tarda como mucho unas 12 horas. Para verlo antes: Escritorio > Actualizaciones > «Comprobar de nuevo» (GitHub puede tardar 5 minutos en servir lo recién publicado).
+
+## A tener en cuenta
+
+- `actualizar.php` es idéntico en los dos plugins. Si falla en una versión publicada, la siguiente habrá que subirla a mano: probarlo siempre.
+- WordPress sustituye la carpeta entera del plugin al actualizar. No guardar ahí nada que deba conservarse.
+- Al actualizar no se ejecuta el código de activación (`Db::install`). Si una versión cambia las tablas, tiene que comprobarlo y hacerlo al cargar.
+- Las pruebas de `pruebas/` necesitan un WordPress local en `/home/user/wp` (puerto 8098), nunca la web real. Borran y crean tablas con el prefijo `test_`.
