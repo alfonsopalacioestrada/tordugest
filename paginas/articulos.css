@@ -10,3 +10,6 @@ body.single-post main h2,body.single-post main h3{font-family:Vollkorn,Georgia,s
 body.single-post main .page-content a{color:#1b2244}
 body.single-post main figcaption{font-size:16px;color:#565b73}
 body.single-post #comments{font-size:17px;border-top:4px double #1b2244;margin-top:48px}
+/* Movil: pagina actual legible en el menu y correo sin cortar en Reservas */
+.site-header .site-navigation-dropdown .current-menu-item>a{background:#fff4de!important;color:#1b2244!important}
+@media(max-width:820px){.page-id-20 .wp-block-cover p.has-large-font-size{font-size:clamp(17px,5.4vw,28px)!important;overflow-wrap:anywhere}}

@@ -10,7 +10,7 @@ Copia de las páginas rediseñadas que viven en la base de datos de WordPress, n
 | `casas.html` | `/habitaciones/` | 10 |
 | `ubicacion.html` | `/ubicacion/` | 22 |
 | `blog.html` | `/blog/` | 369 |
-| `articulos.css` | Todos los artículos | Apariencia > Personalizar > CSS adicional |
+| `articulos.css` | Todos los artículos, más dos ajustes para móvil | Apariencia > Personalizar > CSS adicional |
 
 ## Cómo aplicar un cambio
 
