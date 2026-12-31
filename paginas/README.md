@@ -9,6 +9,7 @@ Copia de las páginas rediseñadas que viven en la base de datos de WordPress, n
 | `tarifas.html` | `/tarifas/` | 18 |
 | `casas.html` | `/habitaciones/` | 10 |
 | `ubicacion.html` | `/ubicacion/` | 22 |
+| `reservas.html` | `/reservas/` | 20 |
 | `blog.html` | `/blog/` | 369 |
 | `articulos.css` | Todos los artículos, más dos ajustes para móvil | Apariencia > Personalizar > CSS adicional |
 
@@ -21,8 +22,8 @@ Si el cambio se hace directamente en WordPress, copia el resultado aquí.
 
 ## A tener en cuenta
 
-- Cada página lleva su propio CSS. Las seis repiten el bloque común (`.qt`): si cambia, hay que cambiarlo en todas.
-- Los precios de `tarifas.html` e `inicio.html` están escritos a mano. Si cambian en Tordugest, hay que cambiarlos también aquí.
+- Cada página lleva su propio CSS. Las siete repiten el bloque común (`.qt`): si cambia, hay que cambiarlo en todas.
+- Los precios de `tarifas.html`, `inicio.html` y `reservas.html` están escritos a mano. Si cambian en Tordugest, hay que cambiarlos también aquí.
 - La letra Figtree sale del plugin `guia-del-tordu`, y Vollkorn (blog y artículos), del tema Twenty Twenty-Five. Si se borra alguno, se verá otra letra.
 - El blog se llena solo con las entradas. Para que funcione, Ajustes > Lectura > «Página de entradas» debe estar vacío.
 - El tema activo es Hello Elementor.
