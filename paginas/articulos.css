@@ -1,0 +1,12 @@
+/* Articulos con estilo de periodico */
+@font-face{font-family:Vollkorn;src:url(/wp-content/themes/twentytwentyfive/assets/fonts/vollkorn/Vollkorn-VariableFont_wght.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Vollkorn;src:url(/wp-content/themes/twentytwentyfive/assets/fonts/vollkorn/Vollkorn-Italic-VariableFont_wght.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Figtree;src:url(/wp-content/plugins/guia-del-tordu/assets/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+body.single-post .site-header a{font-family:Figtree,sans-serif!important;font-weight:600!important;letter-spacing:0!important;color:#1b2244!important}
+body.single-post main#content{max-width:860px!important;padding:12px 20px 64px!important;color:#1b2244;font:400 20px/1.6 Vollkorn,Georgia,serif}
+body.single-post main#content::before{content:"El Blog del Tordu";display:block;text-align:center;font-weight:900;font-size:34px;line-height:1.2;letter-spacing:-.02em;padding:10px 0 12px;border-top:1px solid #1b2244;border-bottom:4px double #1b2244;margin-bottom:40px}
+body.single-post main h1.entry-title{font:900 clamp(36px,5vw,60px)/1.02 Vollkorn,Georgia,serif;letter-spacing:-.025em;color:#1b2244;text-align:left;text-wrap:balance;margin:0 0 20px}
+body.single-post main h2,body.single-post main h3{font-family:Vollkorn,Georgia,serif;font-weight:800;font-size:28px;line-height:1.15;color:#1b2244;margin:1.4em 0 .5em}
+body.single-post main .page-content a{color:#1b2244}
+body.single-post main figcaption{font-size:16px;color:#565b73}
+body.single-post #comments{font-size:17px;border-top:4px double #1b2244;margin-top:48px}
