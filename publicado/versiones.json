@@ -10,12 +10,13 @@
     ]
   },
   "guia-del-tordu": {
-    "version": "2027.4",
+    "version": "2027.5",
     "wordpress": "5.2",
     "php": "7.3",
-    "sha256": "7389716c0a020dc6638b401614ad00e432fb5c58e206b27c8280e05851f3fa36",
+    "sha256": "0a54850eeb2f6a2ed164a4e6ef85f17cbf2b9eaf69a73f4584f23b76f70756e3",
     "cambios": [
-      "La guía muestra el menú completo de la web, arriba y al final de la página. Si cambias el menú en WordPress, cambia también aquí."
+      "El botón del menú en el móvil se ve bien: naranja, con las tres rayas y la palabra «Menú», y cambia a «Cerrar» al abrirlo.",
+      "El mismo botón sale en el resto de la web, donde casi no se veía."
     ]
   }
 }

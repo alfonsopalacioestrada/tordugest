@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Guía del Tordu
  * Description: Muestra la guía de recomendaciones de La Quintana del Tordu en la página «Guía del Tordu». Al desactivarlo vuelve la página anterior.
- * Version: 2027.4
+ * Version: 2027.5
  * Requires at least: 5.2
  * Requires PHP: 7.3
  * Author: La Quintana del Tordu
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) exit;
 
 (require __DIR__ . '/actualizar.php')->iniciar(__FILE__);
 
-const VERSION = '2027.4';
+const VERSION = '2027.5';
 const SLUG = 'guia-del-tordu';   // Página de WordPress que se sustituye por la guía.
 
 // Los apartados de la web, en el mismo orden que su menú principal: [texto, dirección, ¿es esta página?, ¿es Reservas?].
@@ -45,6 +45,12 @@ add_action('template_redirect', function () {
     require __DIR__ . '/vista.php';
     exit;
 }, 1);
+
+// Botón del menú en el móvil para el resto de la web: el del tema Hello Elementor sale casi invisible, sin su icono.
+add_action('wp_head', function () {
+    $css = @file_get_contents(__DIR__ . '/assets/boton-menu.css');
+    if ($css) echo '<style id="tordu-boton-menu">' . $css . "</style>\n";
+}, 100);
 
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), function ($l) {
     array_unshift($l, '<a href="' . esc_url(home_url('/' . SLUG . '/')) . '">Ver la guía</a>');
