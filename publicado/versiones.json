@@ -13,7 +13,7 @@
     "version": "2027.6",
     "wordpress": "5.2",
     "php": "7.3",
-    "sha256": "17db35f956d526f558d875289929b1f1edc8293a39fdf574be417f8f665c4d8b",
+    "sha256": "3e1dd7bb528ef7fe545643d49b711f204fb4a5682b75d796df507de6105164f7",
     "cambios": [
       "Aviso legal, privacidad y cookies nuevos. Tus datos se escriben en Ajustes > Datos legales.",
       "Aviso de cookies pequeño, arriba de la página, que no tapa nada. El mapa de Google espera a que el visitante lo acepte.",
