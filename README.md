@@ -3,7 +3,7 @@
 Plugins de WordPress de [La Quintana del Tordu](https://laquintanadeltordu.es):
 
 - `plugins/tordugest`: reservas directas en `/reservar/`, con panel y calendarios conectados a Airbnb y Booking.com.
-- `plugins/guia-del-tordu`: la guía de recomendaciones de `/guia-del-tordu/`.
+- `plugins/guia-del-tordu`: la guía de recomendaciones de `/guia-del-tordu/`. Su `web.php` lleva lo común a toda la web: aviso legal, cookies, WhatsApp y logo al compartir. Desactivarlo lo quita todo.
 
 En `paginas/` hay una copia de las páginas de la web (Portada, Historia, Tarifas, Casas, Ubicación y Blog). Se publican a mano: ver `paginas/README.md`.
 
@@ -24,6 +24,8 @@ El aviso tarda como mucho unas 12 horas. Para verlo antes: Escritorio > Actualiz
 
 ## A tener en cuenta
 
+- El nombre, NIF y domicilio del titular se escriben en WordPress (Ajustes > Datos legales). No van en este repositorio.
+- `assets/compartir.jpg` e `icono.png` están en los dos plugins: si cambia el logo, cambiarlos en ambos.
 - `actualizar.php` es idéntico en los dos plugins. Si falla en una versión publicada, la siguiente habrá que subirla a mano: probarlo siempre.
 - WordPress sustituye la carpeta entera del plugin al actualizar. No guardar ahí nada que deba conservarse.
 - Al actualizar no se ejecuta el código de activación (`Db::install`). Si una versión cambia las tablas, tiene que comprobarlo y hacerlo al cargar.
