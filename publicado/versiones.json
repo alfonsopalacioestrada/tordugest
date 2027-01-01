@@ -1,22 +1,25 @@
 {
   "tordugest": {
-    "version": "1.2.0",
+    "version": "1.2.1",
     "wordpress": "5.2",
     "php": "7.3",
-    "sha256": "133c109c3670081f24489f703be764230de06b5fb750b2a6b400fd2823bb5d4d",
+    "sha256": "f8d87e8c6ed86fb8dc72ad8d08799a1fa131b71154eb44be7deefe9d5aebf2a9",
     "cambios": [
-      "Avisa en WordPress cuando hay una versión nueva y se actualiza con un toque.",
-      "Las reservas, los calendarios y los ajustes se conservan."
+      "Al compartir el enlace de la página de reservas sale el logo actual.",
+      "El pie enlaza al aviso legal."
     ]
   },
   "guia-del-tordu": {
-    "version": "2027.5",
+    "version": "2027.6",
     "wordpress": "5.2",
     "php": "7.3",
-    "sha256": "0a54850eeb2f6a2ed164a4e6ef85f17cbf2b9eaf69a73f4584f23b76f70756e3",
+    "sha256": "c157ed7010817f6bd6928df40d9a9056e243fa7d260aff48a86c9c2573cbbdd6",
     "cambios": [
-      "El botón del menú en el móvil se ve bien: naranja, con las tres rayas y la palabra «Menú», y cambia a «Cerrar» al abrirlo.",
-      "El mismo botón sale en el resto de la web, donde casi no se veía."
+      "Aviso legal, privacidad y cookies nuevos. Tus datos se escriben en Ajustes > Datos legales.",
+      "Aviso de cookies pequeño, arriba de la página, que no tapa nada. El mapa de Google espera a que el visitante lo acepte.",
+      "Las páginas viejas pasan a Borradores y dejan de verse en la web.",
+      "Al compartir un enlace de la web sale el logo actual.",
+      "Preguntas por WhatsApp en la portada, Casas, Tarifas, Reservas y Contacto, y un botón en toda la web."
     ]
   }
 }

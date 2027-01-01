@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Guía del Tordu
- * Description: Muestra la guía de recomendaciones de La Quintana del Tordu en la página «Guía del Tordu». Al desactivarlo vuelve la página anterior.
- * Version: 2027.5
+ * Description: Muestra la guía de recomendaciones de La Quintana del Tordu en la página «Guía del Tordu». También pone en toda la web el aviso legal, las cookies, WhatsApp y el logo al compartir enlaces.
+ * Version: 2027.6
  * Requires at least: 5.2
  * Requires PHP: 7.3
  * Author: La Quintana del Tordu
@@ -13,8 +13,9 @@ namespace GuiaTordu;
 if (!defined('ABSPATH')) exit;
 
 (require __DIR__ . '/actualizar.php')->iniciar(__FILE__);
+require __DIR__ . '/web.php';
 
-const VERSION = '2027.5';
+const VERSION = '2027.6';
 const SLUG = 'guia-del-tordu';   // Página de WordPress que se sustituye por la guía.
 
 // Los apartados de la web, en el mismo orden que su menú principal: [texto, dirección, ¿es esta página?, ¿es Reservas?].

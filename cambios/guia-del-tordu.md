@@ -1,5 +1,12 @@
 # Guía del Tordu
 
+## 2027.6
+- Aviso legal, privacidad y cookies nuevos. Tus datos se escriben en Ajustes > Datos legales.
+- Aviso de cookies pequeño, arriba de la página, que no tapa nada. El mapa de Google espera a que el visitante lo acepte.
+- Las páginas viejas pasan a Borradores y dejan de verse en la web.
+- Al compartir un enlace de la web sale el logo actual.
+- Preguntas por WhatsApp en la portada, Casas, Tarifas, Reservas y Contacto, y un botón en toda la web.
+
 ## 2027.5
 - El botón del menú en el móvil se ve bien: naranja, con las tres rayas y la palabra «Menú», y cambia a «Cerrar» al abrirlo.
 - El mismo botón sale en el resto de la web, donde casi no se veía.
