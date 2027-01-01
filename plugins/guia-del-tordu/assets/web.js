@@ -1,5 +1,9 @@
 (function () {
   var aviso = document.getElementById('tordu-cookies');
+  // El botón de WhatsApp aparece al bajar, para no tapar el principio de la página.
+  var wa = document.getElementById('tordu-wa');
+  function verWa() { wa.style.display = scrollY > 300 ? '' : 'none'; }
+  if (wa) { verWa(); addEventListener('scroll', verWa, { passive: true }); }
   function mapa(c) {
     var f = document.createElement('iframe');
     f.src = c.dataset.mapa; f.title = 'Mapa de La Quintana del Tordu, en Oles'; f.allowFullscreen = true;
