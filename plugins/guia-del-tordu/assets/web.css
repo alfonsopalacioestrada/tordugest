@@ -46,3 +46,25 @@ body:has(.tordu-legal) .page-header{display:none!important}
 #tordu-cookies :focus-visible,#tordu-pie :focus-visible,#tordu-wa:focus-visible,.tordu-wa :focus-visible,.tordu-legal :focus-visible,.tordu-mapa :focus-visible{outline:3px solid #f69d02;outline-offset:3px;border-radius:10px}
 @media(max-width:560px){.tordu-legal dl div{grid-template-columns:1fr;gap:2px}#tordu-cookies div{width:100%}#tordu-cookies button{flex:1}#tordu-cookies{font-size:15px}}
 @media print{#tordu-cookies,#tordu-wa{display:none!important}}
+.tordu-ventajas,.tordu-google{font-family:Figtree,system-ui,sans-serif;color:#1b2244}
+.tordu-ventajas{max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,5vw,56px) 0;box-sizing:border-box}
+.tordu-ventajas>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px clamp(32px,6vw,88px);align-items:start;padding:clamp(28px,4vw,56px);border-radius:14px;background:#1b2244;color:#fff}
+.tordu-ventajas>div>h2{margin:0;color:#fff;font:800 clamp(30px,3.6vw,44px)/1.08 Figtree,system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.tordu-ventajas ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,56px);margin:0;padding:0;list-style:none}
+.tordu-ventajas:has(a) ul{grid-row:span 2}
+.tordu-ventajas li{margin:0}
+.tordu-ventajas strong{display:block;color:#f69d02;font-size:clamp(24px,2.3vw,30px);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.tordu-ventajas ul li p{margin:8px 0 0;font-size:18px;line-height:1.5;text-wrap:pretty}
+.tordu-ventajas>div>a{justify-self:start;display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:10px;background:#f69d02;color:#1b2244;font-size:16px;font-weight:700;text-decoration:none!important}
+.tordu-ventajas>div>a:hover{background:#ffb02e;color:#1b2244}
+.op h2+.tordu-google{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:14px 0 0;font-size:18px;line-height:1.5}
+.tordu-google span{color:#b36b00;font-size:22px}
+.tordu-google a{color:inherit;text-decoration:underline;white-space:nowrap}
+.tordu-ventajas :focus-visible,.tordu-google :focus-visible{outline:3px solid #f69d02;outline-offset:3px;border-radius:10px}
+@media(max-width:860px){.tordu-ventajas>div{grid-template-columns:1fr}.tordu-ventajas:has(a) ul{grid-row:auto}}
+@media(max-width:560px){.tordu-ventajas ul{grid-template-columns:1fr}}
+#tordu-idioma{display:none;padding:8px 20px 0;text-align:right;font:600 16px/1.5 Figtree,system-ui,sans-serif}
+#tordu-idioma a{display:inline-block;padding:6px 0;color:#1b2244;text-decoration:underline;text-underline-offset:4px}
+#tordu-idioma a:focus-visible{outline:3px solid #f69d02;outline-offset:3px;border-radius:10px}
+@media(max-width:1024px){#tordu-idioma{display:block}}
+@media print{#tordu-idioma{display:none}}

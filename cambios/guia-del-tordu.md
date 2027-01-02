@@ -1,5 +1,14 @@
 # Guía del Tordu
 
+## 2027.8
+- La web en inglés: portada, casas, historia, tarifas, reservas, ubicación, contacto, guía y aviso legal. El blog sigue en español.
+- Un enlace «English» en el menú, y otro arriba en el móvil, para cambiar de idioma.
+- Los precios y las fotos salen de tus páginas en español: si los cambias allí, cambian también en inglés.
+
+## 2027.7
+- Ventajas de reservar con vosotros: 10 % menos que en las plataformas y kit de bienvenida, en la portada, Casas, Tarifas y Reservas.
+- Tu nota de Google sale en la portada: 5,0 con 10 reseñas. Se cambia en Ajustes > Nota de Google.
+
 ## 2027.6
 - Aviso legal, privacidad y cookies nuevos. Tus datos se escriben en Ajustes > Datos legales.
 - Aviso de cookies pequeño, arriba de la página, que no tapa nada. El mapa de Google espera a que el visitante lo acepte.
