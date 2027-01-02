@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Tordugest
  * Description: Reservas directas de La Quintana del Tordu, con panel propio y calendarios conectados a Airbnb y Booking.com.
- * Version: 1.2.2
+ * Version: 1.2.3
  * Requires at least: 5.2
  * Requires PHP: 7.3
  * Author: La Quintana del Tordu
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) exit;
 
 (require __DIR__ . '/actualizar.php')->iniciar(__FILE__);
 
-const VERSION = '1.2.2';
+const VERSION = '1.2.3';
 const BASE = 'reservar';          // La web de reservas vive en /reservar/ y el panel en /reservar/panel/
 const CRON = 'tordugest_sync';
 
