@@ -26,6 +26,8 @@ El aviso tarda como mucho unas 12 horas. Para verlo antes: Escritorio > Actualiz
 
 ## A tener en cuenta
 
+- Tordumapa: cada sitio de `datos.php` necesita su línea en `mapa.php`; el nombre tiene que coincidir. Los fondos `assets/mapa-*.svg` solo hay que rehacerlos si cambian los límites: `pip install pyarrow numpy pillow shapely contourpy`, `python3 herramientas/tordumapa_datos.py datos` y `python3 herramientas/tordumapa.py datos`.
+- El PDF de la guía es la propia página en español impresa a A4 desde Chromium. Hay que rehacerlo si cambian los sitios.
 - El nombre, NIF y domicilio del titular se escriben en WordPress (Ajustes > Datos legales). No van en este repositorio.
 - `assets/compartir.jpg` e `icono.png` están en los dos plugins: si cambia el logo, cambiarlos en ambos.
 - `actualizar.php` es idéntico en los dos plugins. Si falla en una versión publicada, la siguiente habrá que subirla a mano: probarlo siempre.

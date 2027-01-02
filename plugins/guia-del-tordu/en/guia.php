@@ -3,6 +3,25 @@
 if (!defined('ABSPATH')) exit;
 
 return [
+// Tordumapa (mapa.php)
+'Ver el Tordumapa' => 'See the Tordu map',
+'Mapa' => 'Map',
+'El Tordumapa' => 'The Tordu map',
+'Todos los sitios de la guía, a vista de tordu.' => 'Every place in the guide, from a bird’s-eye view.',
+'Toca uno para ver qué es y cómo llegar.' => 'Tap one to see what it is and how to get there.',
+'Filtrar el mapa' => 'Filter the map',
+'La comarca' => 'The area',
+'Oles y Tazones' => 'Oles & Tazones',
+'Villaviciosa, a pie' => 'Villaviciosa on foot',
+'Un poco más lejos' => 'A little further away',
+'Mar Cantábrico' => 'Bay of Biscay',
+'Ver en la guía' => 'See in the guide',
+'Posiciones orientativas: para llegar, usa «Cómo llegar». Datos del mapa: © colaboradores de' => 'Locations are approximate: use “Get directions” to find your way. Map data: © contributors to',
+'y Overture Maps. Relieve: EU-DEM, Copernicus.' => 'and Overture Maps. Relief: EU-DEM, Copernicus.',
+'Museo Semana Santa' => 'Holy Week Museum',
+'Ruta Azabache' => 'Jet Route',
+'Ruta Carlos V' => 'Charles V Route',
+'Molinos del Merón' => 'Merón mills',
 // Página
 'Guía del Tordu 2027: qué ver y dónde comer cerca de Oles · La Quintana del Tordu' => 'Local guide 2027: what to see and where to eat near Oles · La Quintana del Tordu',
 'Guía del Tordu 2027' => 'The Tordu’s local guide 2027',

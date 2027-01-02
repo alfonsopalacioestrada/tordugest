@@ -13,7 +13,7 @@ PAGINAS = ['', 'habitaciones/', 'historia/', 'tarifas/', 'reservas/', 'ubicacion
            'reservar/', 'reservar/casa/casona-de-armanda/', 'reservar/casa/casina-de-luis/']
 # Nombres propios, direcciones y siglas que se quedan igual.
 IGUAL = re.compile(r'''^(La (Quintana del Tordu|Casona de Armanda|Casina de Luis|Guerrera|Llosa|Jaula de los 3 Grillos)|Casa (Nino|Kilo)|Les Nueves Mestes|Sidra Coro|Soda 917|Tierra Astur Poniente
-|Las Cercanías del Cielo|Maoxu.*|Villaviciosa|Valdediós, Villaviciosa|Amandi, Villaviciosa|Tazones|Argüero|Picos de Europa|Gijón|Persona de Prueba|Calle Falsa 1|Aldea Santa Marina|José Noval y Noval|Ana M\. Gonzalez|Jorge Arriaga|Javier G\.
+|(Las )?Cercanías del Cielo|Coral|El (Gaitero|Malaín|Portal|Tonel)|Los Caserinos|Nachón|Oles|Rodiles|OpenStreetMap|Sidra (Castañón|Cortina)|Valdediós|Maoxu.*|Villaviciosa|Valdediós, Villaviciosa|Amandi, Villaviciosa|Tazones|Argüero|Picos de Europa|Gijón|Persona de Prueba|Calle Falsa 1|Aldea Santa Marina|José Noval y Noval|Ana M\. Gonzalez|Jorge Arriaga|Javier G\.
 |[^.]*, \d+(, [\wüóé ]+)?|Instagram|Facebook|WhatsApp|Google Maps|Cookies|tordu_cookies|SERVERID…|comment_author…|Feb|Mar|VV.*|info@.*|©.*|English|Español|min|La Quintana|00000000T|Home|La Cas(ona de Armanda|ina de Luis) · La Quintana del Tordu|[FMASOND]|eb|ar|ay|J|un|ul|ep|ct|ov|laquintanadeltordu|Barnes.*|Menu|\W*|[\d\W]*)$'''.replace('\n', ''))
 
 

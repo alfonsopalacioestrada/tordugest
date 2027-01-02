@@ -1,5 +1,10 @@
 # Guía del Tordu
 
+## 2027.9
+- El Tordumapa: un mapa propio con todos los sitios de la guía. Al tocar uno se ve la foto, los tordos y el botón «Cómo llegar».
+- Tres mapas dibujados con la costa, la ría y las calles reales: la comarca, Oles y Tazones, y el centro de Villaviciosa.
+- También sale en inglés y en el PDF de la guía.
+
 ## 2027.8
 - La web en inglés: portada, casas, historia, tarifas, reservas, ubicación, contacto, guía y aviso legal. El blog sigue en español.
 - Un enlace «English» en el menú, y otro arriba en el móvil, para cambiar de idioma.
