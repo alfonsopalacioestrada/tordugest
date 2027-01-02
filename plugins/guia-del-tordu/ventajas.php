@@ -13,7 +13,7 @@ const NOTA_INICIAL = ['nota' => 5, 'total' => 10];   // La del 2-1-2027, hasta q
 
 function bloque_ventajas(): string {
     return '<section class="tordu-ventajas"><div><h2>Ventajas de reservar con nosotros</h2><ul>'
-        . '<li><strong>10 % menos</strong><p>que en plataformas como Airbnb o Booking.</p></li>'
+        . '<li><strong>10 % menos</strong><p>que en plataformas como Airbnb o Booking. Los precios de esta web ya llevan el descuento.</p></li>'
         . '<li><strong>Kit de bienvenida</strong><p>Una botella de sidra y un pequeño aperitivo con productos de kilómetro cero.</p></li></ul>'
         . (is_page('reservas') ? '' : '<a href="' . esc_url(home_url('/reservas/')) . '">Consultar fechas</a>') . '</div></section>';
 }
