@@ -10,14 +10,14 @@
     ]
   },
   "guia-del-tordu": {
-    "version": "2027.8",
+    "version": "2027.9",
     "wordpress": "5.2",
     "php": "7.3",
-    "sha256": "99d23ea7a3d469e5e0e575fe3525156ed4cf750b7134c1ec5297166c5ab97922",
+    "sha256": "8d61edea29b4c8bfbdb709eb2b48a11055547479779dd43d1706247cc72cb06a",
     "cambios": [
-      "La web en inglés: portada, casas, historia, tarifas, reservas, ubicación, contacto, guía y aviso legal. El blog sigue en español.",
-      "Un enlace «English» en el menú, y otro arriba en el móvil, para cambiar de idioma.",
-      "Los precios y las fotos salen de tus páginas en español: si los cambias allí, cambian también en inglés."
+      "El Tordumapa: un mapa propio con todos los sitios de la guía. Al tocar uno se ve la foto, los tordos y el botón «Cómo llegar».",
+      "Tres mapas dibujados con la costa, la ría y las calles reales: la comarca, Oles y Tazones, y el centro de Villaviciosa.",
+      "También sale en inglés y en el PDF de la guía."
     ]
   }
 }
