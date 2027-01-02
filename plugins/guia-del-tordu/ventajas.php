@@ -9,6 +9,7 @@ if (!defined('ABSPATH')) exit;
 const GOOGLE = 'tordu_google';
 // Ficha «La Quintana del Tordu» de Google: la misma que señala el mapa de la página Ubicación.
 const FICHA_GOOGLE = 'https://www.google.com/maps/search/?api=1&query=La+Quintana+del+Tordu&query_place_id=ChIJPVPzDZJzNg0RX68_UqDxYwQ';
+const NOTA_INICIAL = ['nota' => 5, 'total' => 10];   // La del 2-1-2027, hasta que se guarde otra en Ajustes.
 
 function bloque_ventajas(): string {
     return '<section class="tordu-ventajas"><div><h2>Ventajas de reservar con nosotros</h2><ul>'
@@ -37,7 +38,7 @@ function poner_ventajas(string $html): string {
 /* ---------- Nota de Google: se escribe en Ajustes > Nota de Google ---------- */
 
 function google(): array {
-    $g = get_option(GOOGLE);
+    $g = get_option(GOOGLE, NOTA_INICIAL);
     $g = is_array($g) ? $g : [];
     return ['nota' => (float) ($g['nota'] ?? 0), 'total' => (int) ($g['total'] ?? 0)];
 }

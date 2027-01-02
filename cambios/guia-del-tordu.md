@@ -2,7 +2,7 @@
 
 ## 2027.7
 - Ventajas de reservar con vosotros: 10 % menos que en las plataformas y kit de bienvenida, en la portada, Casas, Tarifas y Reservas.
-- La nota de Google puede salir en la portada. Se escribe en Ajustes > Nota de Google.
+- Tu nota de Google sale en la portada: 5,0 con 10 reseñas. Se cambia en Ajustes > Nota de Google.
 
 ## 2027.6
 - Aviso legal, privacidad y cookies nuevos. Tus datos se escriben en Ajustes > Datos legales.
