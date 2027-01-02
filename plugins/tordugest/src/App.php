@@ -3,14 +3,16 @@ namespace Tordugest;
 if (!defined('ABSPATH')) exit;
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const ORIGEN = ['web' => 'Web', 'manual' => 'Directa', 'block' => 'Bloqueo', 'airbnb' => 'Airbnb', 'booking' => 'Booking'];
 
 function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function link_to(string $p = ''): string { return home_url('/' . BASE . '/' . $p); }
 function url(string $p = ''): string { return e(link_to($p)); }
 function csrf(): string { return '<input type="hidden" name="_tg" value="' . e(wp_create_nonce('tordugest')) . '">'; }
-function euros(int $c): string { return number_format($c / 100, $c % 100 ? 2 : 0, ',', '.') . ' €'; }
-function fecha(string $d): string { return (int)substr($d, 8) . ' ' . substr(MESES[(int)substr($d, 5, 2) - 1], 0, 3) . ' ' . substr($d, 0, 4); }
+function euros(int $c): string { $d = $c % 100 ? 2 : 0; return Lang::$en ? '€' . number_format($c / 100, $d, '.', ',') : number_format($c / 100, $d, ',', '.') . ' €'; }
+function fecha(string $d): string { return (int)substr($d, 8) . ' ' . substr(mes((int)substr($d, 5, 2)), 0, 3) . ' ' . substr($d, 0, 4); }
+function mes(int $n): string { return (Lang::$en ? MONTHS : MESES)[$n - 1]; }
 function in(string $k, int $max = 200): string
 {
     $v = $_POST[$k] ?? $_GET[$k] ?? '';
@@ -44,25 +46,33 @@ final class App
         if (wp_doing_cron() || wp_doing_ajax() || (defined('WP_CLI') && WP_CLI)) return;
         $path = $this->path();
         if ($path === 'reservas' && get_option('tordugest_redirect') && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && !isset($_GET['elementor-preview']) && !isset($_GET['preview'])) {
-            wp_redirect(link_to(), 302, 'Tordugest');
+            Lang::$en = defined('TORDU_EN');   // Venía de /en/reservas/, que la Guía del Tordu sirve como /reservas/.
+            wp_redirect(web_link(), 302, 'Tordugest');
             exit;
         }
-        if ($path === null || !preg_match('#^' . BASE . '(/|$)#', $path)) return;
+        if ($path === null || !preg_match('#^(en/)?' . BASE . '(/|$)#', $path, $m)) return;
+        if (!empty($m[1])) {
+            $path = substr($path, 3);
+            // El panel y los calendarios solo existen en español.
+            if (preg_match('#^' . BASE . '/(panel|ical)(/|$)#', $path)) { wp_redirect(home_url("/$path/"), 302, 'Tordugest'); exit; }
+            Lang::$en = true;
+        }
         if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
         $path = trim(substr($path, strlen(BASE)), '/');
         nocache_headers();
         header('X-Content-Type-Options: nosniff');
         header('Referrer-Policy: same-origin');
         try {
+            Db::upgrade();
             if (preg_match('#^ical/([a-f0-9]{40})\.ics$#D', $path, $m)) $this->ical($m[1]);
             elseif ($path === 'panel' || strpos($path, 'panel/') === 0) $this->panel((string)substr($path, 6));
             else $this->site($path);
         } catch (UserError $x) {
-            $this->message('No se ha podido', $x->getMessage(), 400);
+            $this->message(t('No se ha podido'), $x->getMessage(), 400);
         } catch (\Throwable $x) {
             error_log('Tordugest: ' . $x->getMessage());
             while (ob_get_level() > 1) ob_end_clean();
-            $this->message('Algo ha fallado', 'No hemos podido completar la operación. Inténtalo de nuevo en unos minutos o llámanos al 686 38 25 44.', 500);
+            $this->message(t('Algo ha fallado'), t('No hemos podido completar la operación. Inténtalo de nuevo en unos minutos o llámanos al 686 38 25 44.'), 500);
         }
         exit;
     }
@@ -90,10 +100,10 @@ final class App
                 try { $found[$h['id']] = $this->b->quote($h, $search['in'], $search['out'], $search['guests']); }
                 catch (UserError $x) { $found[$h['id']] = $x->getMessage(); }
             }
-            $this->page('inicio', 'Reserva directa', compact('search', 'found'));
+            $this->page('inicio', t('Reserva directa'), compact('search', 'found'));
             return;
         }
-        if (!preg_match('#^casa/([a-z0-9-]+)$#D', $path, $m) || !($h = $this->b->houseBySlug($m[1]))) { $this->message('No encontrado', 'Esta página no existe.', 404); return; }
+        if (!preg_match('#^casa/([a-z0-9-]+)$#D', $path, $m) || !($h = $this->b->houseBySlug($m[1]))) { $this->message(t('No encontrado'), t('Esta página no existe.'), 404); return; }
         $form = $this->form();
         $quote = null;
         $error = null;
@@ -102,10 +112,10 @@ final class App
             try {
                 $quote = $this->b->quote($h, $form['in'], $form['out'], $form['guests']);
                 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-                    $done = link_to('casa/' . $h['slug'] . '/?enviada=1');
+                    $done = web_link('casa/' . $h['slug'] . '/?enviada=1');
                     if (in('web') !== '') { wp_redirect($done, 303); return; }   // campo trampa para robots
-                    if ($form['name'] === '' || !is_email($form['email']) || strlen(preg_replace('/\D/', '', $form['phone'])) < 9) throw new InvalidStay('Necesitamos tu nombre, un correo válido y un teléfono.');
-                    if (in('privacy') !== '1') throw new InvalidStay('Acepta la política de privacidad para enviar la solicitud.');
+                    if ($form['name'] === '' || !is_email($form['email']) || strlen(preg_replace('/\D/', '', $form['phone'])) < 9) throw new InvalidStay(t('Necesitamos tu nombre, un correo válido y un teléfono.'));
+                    if (in('privacy') !== '1') throw new InvalidStay(t('Acepta la política de privacidad para enviar la solicitud.'));
                     $this->limit();
                     $id = $this->b->request($h, $form['in'], $form['out'], $form['guests'], $form);
                     Mail::requested($h, $this->b->stay($id));
@@ -125,7 +135,7 @@ final class App
     {
         $k = 'tordugest_' . substr(hash_hmac('sha256', $_SERVER['REMOTE_ADDR'] ?? '', wp_salt()), 0, 24);
         $n = (int)get_transient($k);
-        if ($n >= 5) throw new InvalidStay('Has enviado varias solicitudes seguidas. Espera un rato o llámanos.');
+        if ($n >= 5) throw new InvalidStay(t('Has enviado varias solicitudes seguidas. Espera un rato o llámanos.'));
         set_transient($k, $n + 1, HOUR_IN_SECONDS);
     }
 

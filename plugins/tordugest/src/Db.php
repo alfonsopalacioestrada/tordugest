@@ -67,6 +67,21 @@ final class Db
         }
     }
 
+    public static function hasLang(): bool { return (bool)self::all("SHOW COLUMNS FROM {stays} LIKE 'lang'"); }
+
+    /** Al actualizar el plugin no se ejecuta install(): los cambios de tablas se aplican aquí, una sola vez. */
+    public static function upgrade(): void
+    {
+        if ((int)get_option('tordugest_db') >= 2) return;
+        try {
+            if (!self::hasLang()) self::run("ALTER TABLE {stays} ADD lang CHAR(2) NOT NULL DEFAULT 'es'");   // 1.2.2: idioma del huésped
+        } catch (\Throwable $x) {
+            // Otra visita a la vez puede haberla creado ya; si no, se reintenta en la siguiente.
+            if (!self::hasLang()) { error_log('Tordugest: ' . $x->getMessage()); return; }
+        }
+        update_option('tordugest_db', 2);
+    }
+
     public static function install(): void
     {
         global $wpdb;
@@ -80,7 +95,7 @@ final class Db
             id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, house_id INT NOT NULL, source VARCHAR(10) NOT NULL, status VARCHAR(10) NOT NULL,
             checkin CHAR(10) NOT NULL, checkout CHAR(10) NOT NULL, guests INT NULL, total INT NULL,
             name VARCHAR(200) NOT NULL, email VARCHAR(200) NOT NULL, phone VARCHAR(40) NOT NULL, notes TEXT NOT NULL,
-            uid VARCHAR(500) NULL, summary VARCHAR(500) NOT NULL, echo INT NOT NULL DEFAULT 0, created_at DATETIME NOT NULL,
+            uid VARCHAR(500) NULL, summary VARCHAR(500) NOT NULL, echo INT NOT NULL DEFAULT 0, created_at DATETIME NOT NULL, lang CHAR(2) NOT NULL DEFAULT \'es\',
             KEY house (house_id, checkin))' . $end);
         // Una fila por noche ocupada: la clave primaria hace imposible vender dos veces la misma noche.
         self::run('CREATE TABLE IF NOT EXISTS {nights} (house_id INT NOT NULL, date CHAR(10) NOT NULL, stay_id INT NOT NULL,

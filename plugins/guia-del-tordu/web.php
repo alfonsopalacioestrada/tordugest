@@ -134,8 +134,8 @@ add_action('wp_head', function () {
     $portada = is_front_page();
     $titulo = $portada ? 'La Quintana del Tordu' : (is_page(LEGAL) ? 'Aviso legal' : wp_strip_all_tags(single_post_title('', false) ?: 'La Quintana del Tordu'));
     $desc = is_single() ? wp_trim_words(wp_strip_all_tags(get_the_excerpt()), 28) : 'Dos casas de piedra en la aldea de Oles, entre Villaviciosa y Gijón.';
-    $m = ['og:site_name' => 'La Quintana del Tordu', 'og:locale' => 'es_ES', 'og:type' => is_single() ? 'article' : 'website', 'og:title' => html_entity_decode($titulo, ENT_QUOTES, 'UTF-8'),
-        'og:description' => html_entity_decode($desc, ENT_QUOTES, 'UTF-8'), 'og:url' => $portada ? home_url('/') : (string) get_permalink(get_queried_object_id()),
+    $m = ['og:site_name' => 'La Quintana del Tordu', 'og:locale' => en_ingles() ? 'en_GB' : 'es_ES', 'og:type' => is_single() ? 'article' : 'website', 'og:title' => html_entity_decode($titulo, ENT_QUOTES, 'UTF-8'),
+        'og:description' => html_entity_decode($desc, ENT_QUOTES, 'UTF-8'), 'og:url' => en_ingles() ? direccion((string) pagina_bilingue(), true) : ($portada ? home_url('/') : (string) get_permalink(get_queried_object_id())),
         'og:image' => recurso(LOGO_COMPARTIR), 'og:image:width' => '1200', 'og:image:height' => '630', 'og:image:alt' => 'Logo de La Quintana del Tordu'];
     foreach ($m as $k => $v) if ($v !== '') echo '<meta property="' . $k . '" content="' . esc_attr($v) . "\">\n";
     echo '<meta name="twitter:card" content="summary_large_image">' . "\n";

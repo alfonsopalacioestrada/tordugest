@@ -18,7 +18,7 @@ const VERSION = '1.2.1';
 const BASE = 'reservar';          // La web de reservas vive en /reservar/ y el panel en /reservar/panel/
 const CRON = 'tordugest_sync';
 
-foreach (['Dates', 'Db', 'Ical', 'Booking', 'Sync', 'Mail', 'App'] as $c) require_once __DIR__ . "/src/$c.php";
+foreach (['Dates', 'Lang', 'Db', 'Ical', 'Booking', 'Sync', 'Mail', 'App'] as $c) require_once __DIR__ . "/src/$c.php";
 
 register_activation_hook(__FILE__, function () {
     Db::install();

@@ -13,10 +13,12 @@ namespace GuiaTordu;
 if (!defined('ABSPATH')) exit;
 
 (require __DIR__ . '/actualizar.php')->iniciar(__FILE__);
-require __DIR__ . '/web.php';
 
 const VERSION = '2027.6';
 const SLUG = 'guia-del-tordu';   // Página de WordPress que se sustituye por la guía.
+
+require __DIR__ . '/web.php';
+require __DIR__ . '/ingles.php';
 
 // Los apartados de la web, en el mismo orden que su menú principal: [texto, dirección, ¿es esta página?, ¿es Reservas?].
 function menu(): array {
