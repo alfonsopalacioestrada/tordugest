@@ -3,7 +3,7 @@
 Plugins de WordPress de [La Quintana del Tordu](https://laquintanadeltordu.es):
 
 - `plugins/tordugest`: reservas directas en `/reservar/`, con panel y calendarios conectados a Airbnb y Booking.com.
-- `plugins/guia-del-tordu`: la guía de recomendaciones de `/guia-del-tordu/`. Su `web.php` lleva lo común a toda la web: aviso legal, cookies, WhatsApp y logo al compartir. Desactivarlo lo quita todo.
+- `plugins/guia-del-tordu`: la guía de recomendaciones de `/guia-del-tordu/`. Su `web.php` lleva lo común a toda la web: aviso legal, cookies, WhatsApp y logo al compartir; `ventajas.php`, las ventajas de reservar directamente y la nota de Google (Ajustes > Nota de Google). Desactivarlo lo quita todo.
 
 En `paginas/` hay una copia de las páginas de la web (Portada, Historia, Tarifas, Casas, Ubicación y Blog). Se publican a mano: ver `paginas/README.md`.
 

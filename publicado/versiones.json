@@ -10,16 +10,13 @@
     ]
   },
   "guia-del-tordu": {
-    "version": "2027.6",
+    "version": "2027.7",
     "wordpress": "5.2",
     "php": "7.3",
-    "sha256": "c157ed7010817f6bd6928df40d9a9056e243fa7d260aff48a86c9c2573cbbdd6",
+    "sha256": "2156078e6f3578c65cf616325492f263ce7da0bc747af0029d976addb9d9d4ed",
     "cambios": [
-      "Aviso legal, privacidad y cookies nuevos. Tus datos se escriben en Ajustes > Datos legales.",
-      "Aviso de cookies pequeño, arriba de la página, que no tapa nada. El mapa de Google espera a que el visitante lo acepte.",
-      "Las páginas viejas pasan a Borradores y dejan de verse en la web.",
-      "Al compartir un enlace de la web sale el logo actual.",
-      "Preguntas por WhatsApp en la portada, Casas, Tarifas, Reservas y Contacto, y un botón en toda la web."
+      "Ventajas de reservar con vosotros: 10 % menos que en las plataformas y kit de bienvenida, en la portada, Casas, Tarifas y Reservas.",
+      "La nota de Google puede salir en la portada. Se escribe en Ajustes > Nota de Google."
     ]
   }
 }

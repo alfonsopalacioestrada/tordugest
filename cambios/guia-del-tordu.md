@@ -1,5 +1,9 @@
 # Guía del Tordu
 
+## 2027.7
+- Ventajas de reservar con vosotros: 10 % menos que en las plataformas y kit de bienvenida, en la portada, Casas, Tarifas y Reservas.
+- La nota de Google puede salir en la portada. Se escribe en Ajustes > Nota de Google.
+
 ## 2027.6
 - Aviso legal, privacidad y cookies nuevos. Tus datos se escriben en Ajustes > Datos legales.
 - Aviso de cookies pequeño, arriba de la página, que no tapa nada. El mapa de Google espera a que el visitante lo acepte.
