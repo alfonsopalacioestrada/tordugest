@@ -1,5 +1,9 @@
 # Guía del Tordu
 
+## 2027.10
+- El idioma sale del menú: ahora es un selector «ES | EN» arriba a la derecha, en toda la web y también en el móvil.
+- En inglés, los sitios nuevos de Ubicación: la cascada de la Mexona y las playas de La Ñora, Rodiles y Misiego.
+
 ## 2027.9
 - El Tordumapa: un mapa propio con todos los sitios de la guía. Al tocar uno se ve la foto, los tordos y el botón «Cómo llegar».
 - Tres mapas dibujados con la costa, la ría y las calles reales: la comarca, Oles y Tazones, y el centro de Villaviciosa.

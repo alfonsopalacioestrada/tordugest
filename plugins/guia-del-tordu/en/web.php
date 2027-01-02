@@ -244,10 +244,15 @@ return [
 '33315 Oles, Asturias' => '33315 Oles, Asturias, Spain',
 'Mapa de La Quintana del Tordu, en Oles' => 'Map of La Quintana del Tordu, in Oles',
 'A pocos minutos' => 'Just minutes away',
+'A pocos minutos en coche' => 'Just minutes away by car',
 'Playa y puerto de Tazones' => 'Tazones beach and harbour',
 'Playa de Merón' => 'Merón beach',
 'Playa España' => 'Playa España beach',
 'Playa de San Lorenzo' => 'San Lorenzo beach',
+'Cascada de la Mexona' => 'La Mexona waterfall',
+'Playa de La Ñora' => 'La Ñora beach',
+'Playa de Rodiles' => 'Rodiles beach',
+'Playa de Misiego' => 'Misiego beach',
 '¿Qué hacer por aquí?' => 'What is there to do?',
 
 // Formulario de Contacto

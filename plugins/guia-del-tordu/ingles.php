@@ -32,6 +32,17 @@ function enlace_idioma(): string {
     return '<a href="' . esc_url(direccion((string) pagina_bilingue(), $en)) . '" hreflang="' . ($en ? 'en' : 'es') . '" lang="' . ($en ? 'en' : 'es') . '" data-idioma>' . ($en ? 'English' : 'Español') . '</a>';
 }
 
+/** Selector «ES | EN»: el idioma de la página, marcado, y el enlace al otro. */
+function selector_idioma(): string {
+    $r = '';
+    foreach (['es' => 'Español', 'en' => 'English'] as $l => $nombre) {
+        $r .= ($l === 'en') === en_ingles()
+            ? '<span lang="' . $l . '" aria-current="true">' . strtoupper($l) . '</span>'
+            : '<a href="' . esc_url(direccion((string) pagina_bilingue(), $l === 'en')) . '" hreflang="' . $l . '" lang="' . $l . '" aria-label="' . $nombre . '" data-idioma>' . strtoupper($l) . '</a>';
+    }
+    return '<span class="tordu-sel">' . $r . '</span>';
+}
+
 /* ---------- Direcciones /en/… ---------- */
 
 // WordPress recibe la dirección sin «/en», así que carga la página española de siempre.
@@ -69,12 +80,8 @@ function etiquetas_idioma(): string {
 }
 add_action('wp_head', function () { echo etiquetas_idioma(); }, 5);
 
-add_filter('wp_nav_menu_items', function ($items, $args) {
-    return ($args->theme_location ?? '') === 'menu-1' ? $items . '<li class="menu-item tordu-idioma">' . enlace_idioma() . '</li>' : $items;
-}, 10, 2);
-
-// En el móvil el menú está plegado: el idioma se ve también fuera.
-add_action('wp_body_open', function () { echo '<div id="tordu-idioma">' . enlace_idioma() . '</div>'; }, 20);
+// Arriba a la derecha de toda la web, fuera del menú.
+add_action('wp_body_open', function () { echo '<div id="tordu-idioma">' . selector_idioma() . '</div>'; }, 20);
 
 /* ---------- Traducción de la página ya montada ---------- */
 

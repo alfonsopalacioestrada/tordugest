@@ -1,23 +1,21 @@
 {
   "tordugest": {
-    "version": "1.2.2",
+    "version": "1.2.3",
     "wordpress": "5.2",
     "php": "7.3",
-    "sha256": "4016b923554f844467e1d068fdb112e1d72559c91ba7ba8e9493fb96100c7e0a",
+    "sha256": "caef17fb73c468e366035ef6d78d11eea7d09a7b5023217c0423ea12681dde30",
     "cambios": [
-      "La página de reservas y el calendario, también en inglés.",
-      "Quien reserva en inglés recibe en inglés el correo de confirmación. El panel te avisa de qué huéspedes son."
+      "El idioma se cambia con un selector «ES | EN» arriba a la derecha, igual que en el resto de la web."
     ]
   },
   "guia-del-tordu": {
-    "version": "2027.9",
+    "version": "2027.10",
     "wordpress": "5.2",
     "php": "7.3",
-    "sha256": "8d61edea29b4c8bfbdb709eb2b48a11055547479779dd43d1706247cc72cb06a",
+    "sha256": "3f1229f2d0a72222b9066f2e8f02d4aa186ef2442cab8322c44dd9bf7190d673",
     "cambios": [
-      "El Tordumapa: un mapa propio con todos los sitios de la guía. Al tocar uno se ve la foto, los tordos y el botón «Cómo llegar».",
-      "Tres mapas dibujados con la costa, la ría y las calles reales: la comarca, Oles y Tazones, y el centro de Villaviciosa.",
-      "También sale en inglés y en el PDF de la guía."
+      "El idioma sale del menú: ahora es un selector «ES | EN» arriba a la derecha, en toda la web y también en el móvil.",
+      "En inglés, los sitios nuevos de Ubicación: la cascada de la Mexona y las playas de La Ñora, Rodiles y Misiego."
     ]
   }
 }

@@ -63,8 +63,12 @@ body:has(.tordu-legal) .page-header{display:none!important}
 .tordu-ventajas :focus-visible,.tordu-google :focus-visible{outline:3px solid #f69d02;outline-offset:3px;border-radius:10px}
 @media(max-width:860px){.tordu-ventajas>div{grid-template-columns:1fr}.tordu-ventajas:has(a) ul{grid-row:auto}}
 @media(max-width:560px){.tordu-ventajas ul{grid-template-columns:1fr}}
-#tordu-idioma{display:none;padding:8px 20px 0;text-align:right;font:600 16px/1.5 Figtree,system-ui,sans-serif}
-#tordu-idioma a{display:inline-block;padding:6px 0;color:#1b2244;text-decoration:underline;text-underline-offset:4px}
-#tordu-idioma a:focus-visible{outline:3px solid #f69d02;outline-offset:3px;border-radius:10px}
-@media(max-width:1024px){#tordu-idioma{display:block}}
+#tordu-idioma{display:flex;justify-content:flex-end;padding:8px clamp(10px,2vw,32px) 0;background:#fff}
+.tordu-sel{display:inline-flex;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.tordu-sel>*{padding:9px 11px;color:#1b2244;text-decoration:none}
+.tordu-sel>*+*{background:linear-gradient(#b9bccb,#b9bccb) 0 50%/1px 16px no-repeat}
+.tordu-sel [aria-current]{font-weight:800;text-decoration:underline;text-decoration-color:#f69d02;text-decoration-thickness:3px;text-underline-offset:6px}
+.tordu-sel a:hover{text-decoration:underline;text-underline-offset:6px}
+.tordu-sel a:focus-visible{outline:3px solid #f69d02;border-radius:10px}
+@media(min-width:1025px){#tordu-idioma~.site-header{padding-top:0}}
 @media print{#tordu-idioma{display:none}}
