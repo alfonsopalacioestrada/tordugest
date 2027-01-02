@@ -107,6 +107,7 @@ add_filter('the_content', function ($html) {
         $i = strrpos($html, $caja);
         if ($i === false) $i = strrpos($html, $fin);
         $html = $i === false ? $html . bloque_whatsapp() : substr($html, 0, $i) . bloque_whatsapp() . substr($html, $i);
+        $html = poner_ventajas($html);
     } elseif (is_page('contacto')) $html .= bloque_whatsapp();
     return $html;
 }, 9999);
