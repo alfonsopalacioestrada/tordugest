@@ -161,6 +161,7 @@ return [
 'Escalera de madera' => 'Wooden staircase',
 'Fachada de la casina con el corredor' => 'Front of the cottage with its gallery',
 'Fachada de la casona' => 'Front of the house',
+'Gallo decorativo' => 'Decorative cockerel',
 'Gallo de cerámica' => 'Ceramic cockerel',
 'La casona y el patio' => 'The house and courtyard',
 'Lavabo y ducha' => 'Washbasin and shower',
