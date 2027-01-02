@@ -31,19 +31,19 @@ final class Mail
     }
     private static function rows(array $h, array $s): array
     {
-        return ['Casa' => $h['name'], 'Entrada' => fecha($s['checkin']), 'Salida' => fecha($s['checkout']), 'Personas' => $s['guests'], 'Importe' => $s['total'] === null ? '' : euros((int)$s['total'])];
+        return [t('Casa') => $h['name'], t('Entrada') => fecha($s['checkin']), t('Salida') => fecha($s['checkout']), t('Personas') => $s['guests'], t('Importe') => $s['total'] === null ? '' : euros((int)$s['total'])];
     }
     public static function requested(array $h, array $s): bool
     {
-        return self::send(self::owner(), 'Nueva solicitud: ' . $h['name'], 'Nueva solicitud de reserva', ['Las noches siguen libres hasta que la confirmes.'],
-            self::rows($h, $s) + ['Nombre' => $s['name'], 'Teléfono' => $s['phone'], 'Correo' => $s['email'], 'Mensaje' => $s['notes']], ['Reply-To: ' . $s['email']], link_to('panel/'));
+        return Lang::with(false, function () use ($h, $s) { return self::send(self::owner(), 'Nueva solicitud: ' . $h['name'], 'Nueva solicitud de reserva', ['Las noches siguen libres hasta que la confirmes.'],
+            self::rows($h, $s) + ['Nombre' => $s['name'], 'Teléfono' => $s['phone'], 'Correo' => $s['email'], 'Idioma' => ($s['lang'] ?? '') === 'en' ? 'Inglés' : '', 'Mensaje' => $s['notes']], ['Reply-To: ' . $s['email']], link_to('panel/')); });
     }
     /** Al huésped solo se le escribe cuando el propietario confirma. */
     public static function confirmed(array $h, array $s): bool
     {
         if (!is_email($s['email'])) return false;
-        return self::send($s['email'], 'Reserva confirmada en La Quintana del Tordu', 'Tu reserva está confirmada',
-            [($s['name'] !== '' ? "Hola, {$s['name']}:\n" : '') . 'Te esperamos en Oles. Estos son los datos de tu estancia.', "Si necesitas algo, responde a este correo o llámanos al 686 38 25 44.\n\nLa Quintana del Tordu\nOles, Villaviciosa, Asturias"],
-            self::rows($h, $s), ['Reply-To: ' . self::owner()]);
+        return Lang::with(($s['lang'] ?? '') === 'en', function () use ($h, $s) { return self::send($s['email'], t('Reserva confirmada en La Quintana del Tordu'), t('Tu reserva está confirmada'),
+            [($s['name'] !== '' ? t('Hola, %s:', $s['name']) . "\n" : '') . t('Te esperamos en Oles. Estos son los datos de tu estancia.'), t('Si necesitas algo, responde a este correo o llámanos al 686 38 25 44.') . "\n\nLa Quintana del Tordu\n" . t('Oles, Villaviciosa, Asturias')],
+            self::rows($h, $s), ['Reply-To: ' . self::owner()]); });
     }
 }

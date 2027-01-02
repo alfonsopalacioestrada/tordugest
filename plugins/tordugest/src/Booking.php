@@ -34,8 +34,8 @@ final class Booking
     {
         $this->check($h, $in, $out, $guests);
         $n = Dates::nights($in, $out);
-        if (count($n) < (int)$h['min_nights']) throw new InvalidStay("La estancia mínima es de {$h['min_nights']} noches.");
-        if ($this->taken((int)$h['id'], $in, $out)) throw new NotAvailable('Alguna de esas noches ya está ocupada.');
+        if (count($n) < (int)$h['min_nights']) throw new InvalidStay(t('La estancia mínima es de %s noches.', $h['min_nights']));
+        if ($this->taken((int)$h['id'], $in, $out)) throw new NotAvailable(t('Alguna de esas noches ya está ocupada.'));
         $total = 0;
         foreach ($n as $d) $total += self::nightPrice($h, $d);
         return ['nights' => count($n), 'total' => $total];
@@ -43,10 +43,10 @@ final class Booking
 
     private function check(array $h, string $in, string $out, ?int $guests): void
     {
-        if (!Dates::valid($in) || !Dates::valid($out) || $out <= $in) throw new InvalidStay('Revisa las fechas de entrada y salida.');
-        if ($in < Dates::today()) throw new InvalidStay('La fecha de entrada ya ha pasado.');
-        if ($out > Dates::add(Dates::today(), 730)) throw new InvalidStay('Solo se admiten reservas a dos años vista.');
-        if ($guests !== null && ($guests < 1 || $guests > (int)$h['capacity'])) throw new InvalidStay("{$h['name']} admite de 1 a {$h['capacity']} personas.");
+        if (!Dates::valid($in) || !Dates::valid($out) || $out <= $in) throw new InvalidStay(t('Revisa las fechas de entrada y salida.'));
+        if ($in < Dates::today()) throw new InvalidStay(t('La fecha de entrada ya ha pasado.'));
+        if ($out > Dates::add(Dates::today(), 730)) throw new InvalidStay(t('Solo se admiten reservas a dos años vista.'));
+        if ($guests !== null && ($guests < 1 || $guests > (int)$h['capacity'])) throw new InvalidStay(t('%s admite de 1 a %s personas.', $h['name'], $h['capacity']));
     }
 
     /** Solicitud desde la web. No ocupa noches hasta que el propietario la confirma. */
@@ -54,7 +54,10 @@ final class Booking
     {
         return Db::write(function () use ($h, $in, $out, $guests, $who) {
             $q = $this->quote($h, $in, $out, $guests);
-            return $this->insert((int)$h['id'], 'web', 'pending', $in, $out, $guests, $q['total'], $who);
+            $id = $this->insert((int)$h['id'], 'web', 'pending', $in, $out, $guests, $q['total'], $who);
+            // Sin la columna (si no se pudo crear) la solicitud entra igual y el correo saldrá en español.
+            if (Lang::$en && Db::hasLang()) Db::run("UPDATE {stays} SET lang='en' WHERE id=?", [$id]);
+            return $id;
         });
     }
 

@@ -3,7 +3,8 @@
 // para que al tocar se abra el selector de siempre.
 const dates = [];
 const touch = window.matchMedia('(pointer: coarse)').matches;
-const nice = v => new Date(v + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/[.,]/g, '');
+const en = /^en/.test(document.documentElement.lang);
+const nice = v => new Date(v + 'T12:00:00').toLocaleDateString(en ? 'en-GB' : 'es-ES', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/[.,]/g, '');
 const refreshDates = () => dates.forEach(f => f());
 document.querySelectorAll('input[type=date]').forEach(x => {
   if (touch) {
@@ -12,7 +13,7 @@ document.querySelectorAll('input[type=date]').forEach(x => {
     txt.setAttribute('aria-hidden', 'true');
     x.before(box);
     box.append(txt, x);
-    dates.push(() => { txt.textContent = x.value ? nice(x.value) : 'Elegir día'; box.classList.toggle('empty', !x.value); });
+    dates.push(() => { txt.textContent = x.value ? nice(x.value) : en ? 'Choose a day' : 'Elegir día'; box.classList.toggle('empty', !x.value); });
   }
   x.addEventListener('change', () => {
     const out = x.name === 'in' && x.form.elements.out;
@@ -47,13 +48,13 @@ if (cal && form) {
     const blocked = a && days.some(y => y.classList.contains('busy') && y.dataset.d >= a && y.dataset.d < d);
     if (a && !b && d > a && !blocked) {
       b = d; form.in.value = a; form.out.value = b; paint();
-      hint.textContent = 'Calculando el precio…';
+      hint.textContent = en ? 'Working out the price…' : 'Calculando el precio…';
       form.requestSubmit();
       return;
     }
-    if (x.classList.contains('busy')) { hint.textContent = 'Esa noche ya está ocupada. Elige otra entrada.'; return; }
+    if (x.classList.contains('busy')) { hint.textContent = en ? 'That night is already taken. Choose another arrival day.' : 'Esa noche ya está ocupada. Elige otra entrada.'; return; }
     a = d; b = ''; form.in.value = a; form.out.value = ''; paint();
-    hint.textContent = blocked ? 'Hay noches ocupadas en medio. Hemos puesto esta fecha como nueva entrada; elige la salida.' : 'Ahora toca el día de salida.';
+    hint.textContent = blocked ? (en ? 'Some nights in between are taken. We have set this date as your new arrival; now choose your departure.' : 'Hay noches ocupadas en medio. Hemos puesto esta fecha como nueva entrada; elige la salida.') : (en ? 'Now tap your departure day.' : 'Ahora toca el día de salida.');
   });
   paint();
 }

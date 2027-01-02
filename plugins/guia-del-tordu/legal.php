@@ -8,6 +8,8 @@ $quien = $d['titular'] !== '' ? esc_html($d['titular']) : 'La Quintana del Tordu
 <div class="tordu-legal"><h1>Aviso legal, privacidad y cookies</h1>
 <nav aria-label="En esta página"><a href="#aviso">Aviso legal</a><a href="#privacidad">Privacidad</a><a href="#cookies">Cookies</a></nav>
 
+<?php if (en_ingles()): ?><p>This is a translation. If it differs from the Spanish version, the Spanish one applies.</p><?php endif ?>
+
 <h2 id="aviso">Aviso legal</h2>
 <h3>Quién está detrás de esta web</h3>
 <dl>
@@ -26,11 +28,11 @@ $quien = $d['titular'] !== '' ? esc_html($d['titular']) : 'La Quintana del Tordu
 <p>A esta web se le aplica la ley española.</p>
 
 <h2 id="privacidad">Privacidad</h2>
-<p>El responsable de tus datos es <?= $quien ?>. Para cualquier duda, escribe a <?= $correo ?>.</p>
+<p>El responsable de tus datos es <span><?= $quien ?></span>. Para cualquier duda, escribe a <?= $correo ?>.</p>
 <h3>Qué datos usamos y para qué</h3>
 <dl>
 <div><dt>Consultas</dt><dd>Tu nombre, correo, teléfono y mensaje, para responderte. Lo hacemos porque tú nos lo pides.</dd></div>
-<div><dt>Reservas</dt><dd>Tu nombre, correo, teléfono, fechas y número de personas, para gestionar la estancia. Son necesarios para la reserva.</dd></div>
+<div><dt>Tus reservas</dt><dd>Tu nombre, correo, teléfono, fechas y número de personas, para gestionar la estancia. Son necesarios para la reserva.</dd></div>
 <div><dt>Estancia</dt><dd>Los datos de los viajeros que la ley obliga a recoger y comunicar a las autoridades (Real Decreto 933/2021).</dd></div>
 <div><dt>Comentarios</dt><dd>El nombre, el correo y el texto que escribes en el blog, y tu dirección IP, para publicarlo y evitar el correo basura. Lo hacemos con tu consentimiento.</dd></div>
 <div><dt>Seguridad</dt><dd>Tu dirección IP y las páginas que visitas quedan en los registros del servidor, para proteger la web. Es nuestro interés legítimo.</dd></div></dl>
